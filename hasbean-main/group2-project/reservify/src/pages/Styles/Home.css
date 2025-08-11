@@ -1,0 +1,506 @@
+/* Global Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Hero Section */
+.section-home {
+  background-image: url(../../assets/images/home-picture.jpg);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100vh;
+  transition: background-position 0.5s ease-out;
+}
+
+.section-home::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.7));
+  z-index: 1;
+}
+
+.text-home {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: white;
+  font-family: "DM Sans", sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-title {
+  font-size: 4rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+  animation: fadeInUp 1s ease forwards;
+}
+
+.hero-subtitle {
+  font-size: 1.5rem;
+  max-width: 800px;
+  margin: 0 auto;
+  line-height: 1.6;
+  font-weight: 400;
+  animation: fadeInUp 1s ease 0.3s forwards;
+  opacity: 0;
+}
+
+/* Scroll Indicator */
+.scroll-down-indicator {
+  position: bottom;
+  bottom: 40px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: fadeIn 1s ease 0.6s forwards, bounceUpDown 2s ease-in-out infinite;
+  opacity: 0;
+  transition: transform 0.3s ease;
+}
+
+.scroll-down-indicator:hover {
+  transform: translateY(5px);
+}
+
+.scroll-down-indicator span {
+  font-size: 1rem;
+  margin-bottom: 10px;
+  letter-spacing: 1px;
+}
+
+.arrow-down {
+  width: 20px;
+  height: 20px;
+  border-right: 3px solid white;
+  border-bottom: 3px solid white;
+  transform: rotate(45deg);
+}
+
+/* Info Cafe Section */
+.elementor-section {
+  padding: 80px 0;
+}
+
+.info-cafe {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.info-cafe.fade-in-element {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.info-text-container {
+  max-width: 600px;
+  transition: transform 0.5s ease;
+}
+
+.info-text-container:hover {
+  transform: translateY(-5px);
+}
+
+.info-text {
+  color: #1d1d1d;
+  font-family: "DM Sans", sans-serif;
+  font-size: 20px;
+  line-height: 30px;
+  margin-bottom: 20px;
+  font-weight: 400;
+  text-align: left;
+}
+
+.more-button {
+  display: inline-block;
+  padding: 12px 24px;
+  background-color: #040483;
+  color: white;
+  text-align: center;
+  font-size: 16px;
+  text-decoration: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.more-button:hover {
+  background-color: #4242b2;
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(4, 4, 131, 0.3);
+}
+
+.more-button:active {
+  transform: translateY(-1px);
+}
+
+/* Image Styling */
+.cafe-image-container {
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 0.3s ease;
+  max-width: 480px;
+}
+
+.cafe-image-container:hover {
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.cafe-image {
+  border-radius: 10px;
+  height: auto;
+  width: 100%;
+  max-width: 480px;
+  transition: transform 0.5s ease;
+  display: block;
+}
+
+.cafe-image:hover {
+  transform: scale(1.05);
+}
+
+/* Quote Section */
+.quote-section {
+  background-image: url(../../assets/images/quote-img.jpg);
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  width: 100%;
+  height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.quote-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(4, 4, 131, 0.7);
+  z-index: 1;
+  transition: background-color 0.5s ease;
+}
+
+.quote-section:hover::before {
+  background-color: rgba(4, 4, 131, 0.8);
+}
+
+.quote-content {
+  text-align: center;
+  z-index: 2;
+  position: relative;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+  padding: 40px;
+  max-width: 900px;
+}
+
+.quote-content.fade-in-element {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.quote-label {
+  color: #ffffff;
+  font-size: 24px;
+  font-family: "DM Sans", sans-serif;
+  margin: 0;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.quote-text {
+  color: #ffffff;
+  font-family: "DM Sans", sans-serif;
+  font-size: 48px;
+  font-weight: 400;
+  margin: 20px 0;
+  line-height: 1.3;
+  position: relative;
+}
+
+.quote-highlight {
+  opacity: 0.9;
+}
+
+.decorative-elements {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+.circle {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.1;
+  background-color: white;
+}
+
+.circle-large {
+  width: 150px;
+  height: 150px;
+  top: -50px;
+  left: -50px;
+  animation: floating 8s infinite alternate ease-in-out;
+}
+
+.circle-small {
+  width: 100px;
+  height: 100px;
+  bottom: -30px;
+  right: -30px;
+  animation: floating 10s infinite alternate-reverse ease-in-out;
+}
+
+/* Purpose Section */
+.purpose-section {
+  background-color: #f9f6f0;
+  padding: 150px 40px 100px 40px;
+}
+
+.purpose-heading {
+  text-align: center;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.purpose-heading.fade-in-element {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.heading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.purpose-title {
+  font-family: "DM Sans", sans-serif;
+  font-size: 54px;
+  font-weight: 400;
+  color: #040483;
+  margin-bottom: 20px;
+  position: relative;
+  display: inline-block;
+}
+
+.purpose-title::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 3px;
+  bottom: -5px;
+  left: 50%;
+  background-color: #040483;
+  transition: width 0.5s ease, left 0.5s ease;
+}
+
+.purpose-heading.fade-in-element .purpose-title::after {
+  width: 100%;
+  left: 0;
+}
+
+.title-underline {
+  width: 60px;
+  height: 2px;
+  background-color: #040483;
+  margin: 20px 0;
+  transform: scaleX(0);
+  transition: transform 0.5s ease 0.3s;
+}
+
+.purpose-heading.fade-in-element .title-underline {
+  transform: scaleX(1);
+}
+
+/* Animation Keyframes */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes bounceUpDown {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(10px);
+  }
+}
+
+@keyframes floating {
+  0% {
+    transform: translate(0, 0);
+  }
+  100% {
+    transform: translate(15px, 15px);
+  }
+}
+
+/* General Animation Class */
+.animate-trigger {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.fade-in-element {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 992px) {
+  .info-cafe {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .info-text-container {
+    margin-bottom: 40px;
+    max-width: 100%;
+  }
+  
+  .info-text {
+    text-align: center;
+  }
+  
+  .cafe-image-container {
+    margin: 0 auto;
+    max-width: 100%;
+  }
+  
+  .cafe-image {
+    max-width: 100%;
+  }
+  
+  .hero-title {
+    font-size: 3rem;
+  }
+  
+  .quote-text {
+    font-size: 36px;
+  }
+  
+  .purpose-title {
+    font-size: 42px;
+  }
+}
+
+@media (max-width: 576px) {
+  .hero-title {
+    font-size: 2.5rem;
+  }
+  
+  .hero-subtitle {
+    font-size: 1.2rem;
+  }
+  
+  .quote-text {
+    font-size: 28px;
+  }
+  
+  .purpose-section {
+    padding: 100px 20px 70px 20px;
+  }
+  
+  .purpose-title {
+    font-size: 36px;
+  }
+  
+  .elementor-section {
+    padding: 60px 0;
+  }
+}
+
+/* Original classes fallback for compatibility */
+.section-home .text-home h1 {
+  animation: fadeInUp 1s ease forwards;
+}
+
+.section-home .text-home p {
+  animation: fadeInUp 1s ease 0.3s forwards;
+  opacity: 0;
+}
+
+.quote-part {
+  background-attachment: fixed;
+}
+
+.quote-part .bg-img {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.quote-part .bg-img.fade-in-element {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.bg-purposes .part-1 {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.bg-purposes .part-1.fade-in-element {
+  opacity: 1;
+  transform: translateY(0);
+}

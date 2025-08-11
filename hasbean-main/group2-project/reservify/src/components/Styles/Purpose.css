@@ -1,0 +1,94 @@
+.part2-purpose {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  padding: 50px 20px;
+  flex-wrap: wrap; /* Allow items to wrap on smaller screens */
+  gap: 30px; /* Add spacing between items */
+}
+
+.part2-purpose .purpose-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 30%;
+  max-width: 450px;
+}
+
+.purpose-item img {
+  width: 90px;
+  max-width: 100%; /* Ensure image doesn't overflow */
+}
+
+.purpose-item h3 {
+  font-size: 24px;
+  font-family: "DM Sans", sans-serif;
+  color: #333333;
+  font-weight: 400;
+  padding: 0 20px;
+  line-height: 1.3;
+  margin: 35px 0 0 0;
+}
+
+.purpose-item p {
+  font-family: "DM Sans", sans-serif;
+  font-size: 16px;
+  padding: 0 15px;
+  text-align: center;
+  line-height: 1.8em;
+  width: 100%;
+  margin: 12px 0 0 0;
+}
+
+/* Media Queries for Responsiveness */
+@media screen and (max-width: 992px) {
+  .part2-purpose .purpose-item {
+    width: 45%;
+  }
+  
+  .purpose-item h3 {
+    font-size: 22px;
+    padding: 0 15px;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .part2-purpose {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .part2-purpose .purpose-item {
+    width: 100%;
+    max-width: 500px;
+    margin-bottom: 40px;
+  }
+  
+  .purpose-item h3 {
+    padding: 0 30px;
+  }
+  
+  .purpose-item p {
+    padding: 0 20px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .part2-purpose {
+    padding: 30px 10px;
+  }
+  
+  .purpose-item img {
+    width: 70px;
+  }
+  
+  .purpose-item h3 {
+    font-size: 20px;
+    margin: 25px 0 0 0;
+  }
+  
+  .purpose-item p {
+    font-size: 15px;
+  }
+}

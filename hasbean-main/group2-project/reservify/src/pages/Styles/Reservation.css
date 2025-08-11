@@ -1,0 +1,435 @@
+/* General Styles for Reservation Page */
+
+/* Section: Hero Section */
+.section-reservation {
+  background-image: url(../../assets/images/reserve-picture.jpg);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100vh;
+}
+
+.section-reservation::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.7));
+  z-index: 1;
+}
+
+.section-reservation .text-reservation {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: white;
+  font-family: "DM Sans", sans-serif;
+  animation: fadeIn 1s ease-in-out;
+}
+
+.section-reservation .text-reservation h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+.section-reservation .text-reservation p {
+  font-size: 1.5rem;
+  max-width: 800px;
+  margin: 0 auto;
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+.auth-section {
+  padding: 80px 0;
+}
+
+.auth-form {
+  background-color: #ffffff;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  max-width: 550px;
+  margin: 0 auto;
+  border: 1px solid #1b18db;
+  transform: translateY(-50px);
+  animation: slideUp 0.8s ease-in-out forwards;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(-50px);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.auth-form h2 {
+  font-family: "DM Sans", sans-serif;
+  font-size: 2em;
+  color: #1b18db;
+  text-align: center;
+  margin-bottom: 30px;
+  position: relative;
+}
+
+.auth-form h2::after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 3px;
+  background-color: #1b18db;
+}
+
+.auth-form .input-group {
+  margin-bottom: 25px;
+}
+
+.auth-form label {
+  display: block;
+  font-family: "DM Sans", sans-serif;
+  font-size: 1.2em;
+  color: #333;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.auth-form input,
+.auth-form select,
+.auth-form textarea {
+  width: 100%;
+  padding: 12px 15px;
+  font-size: 1.1em;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  margin-top: 5px;
+  transition: all 0.3s ease;
+}
+
+.auth-form input:focus,
+.auth-form select:focus,
+.auth-form textarea:focus {
+  border-color: #1b18db;
+  box-shadow: 0 0 8px rgba(27, 24, 219, 0.2);
+  outline: none;
+}
+
+.auth-form input::placeholder,
+.auth-form textarea::placeholder {
+  color: #999;
+}
+
+.auth-form .btn-submit {
+  width: 100%;
+  padding: 14px;
+  font-size: 1.2em;
+  color: white;
+  background-color: #1b18db;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.auth-form .btn-submit:not(:disabled):hover {
+  background-color: #0f0f94;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(27, 24, 219, 0.3);
+}
+
+.auth-form .btn-submit:disabled {
+  background-color: #b0b0b0;
+  cursor: not-allowed;
+}
+
+.auth-form .btn-submit.loading {
+  background-color: #3331c5;
+}
+
+.auth-form .btn-submit.loading::after {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  top: 50%;
+  left: 30px;
+  margin-top: -10px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: white;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Time buttons styling */
+.time-buttons {
+  display: flex;
+  justify-content: flex-start;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.time-btn {
+  background-color: #ffffff;
+  border: 2px solid #1b18db;
+  padding: 12px 18px;
+  font-size: 1.1em;
+  color: #1b18db;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: "DM Sans", sans-serif;
+  min-width: 80px;
+  text-align: center;
+  position: relative;
+}
+
+.time-btn:hover:not(:disabled) {
+  background-color: #eeeeff;
+  transform: translateY(-2px);
+}
+
+.time-btn.selected {
+  background-color: #1b18db;
+  color: white;
+  border-color: #0f0f94;
+  box-shadow: 0 4px 8px rgba(27, 24, 219, 0.25);
+}
+
+.time-btn:focus {
+  outline: none;
+  box-shadow: 0 0 5px rgba(27, 24, 219, 0.5);
+}
+
+.time-btn:disabled {
+  border-color: #ccc;
+  color: #999;
+  cursor: not-allowed;
+  background-color: #f5f5f5;
+}
+
+.time-btn.limited {
+  border-color: #e67e22;
+  color: #e67e22;
+}
+
+.time-btn.limited.selected {
+  background-color: #e67e22;
+  color: white;
+}
+
+.slot-notice {
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.7em;
+  padding: 2px 5px;
+  border-radius: 3px;
+  background-color: #fff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  white-space: nowrap;
+}
+
+.time-btn.limited .slot-notice {
+  color: #e67e22;
+  font-weight: bold;
+}
+
+.time-btn:disabled .slot-notice {
+  color: #777;
+  background-color: #eee;
+}
+
+.loading-times {
+  padding: 20px;
+  text-align: center;
+  color: #666;
+  border: 1px dashed #ccc;
+  border-radius: 8px;
+  font-style: italic;
+}
+
+.select-date-message {
+  padding: 15px;
+  text-align: center;
+  color: #666;
+  border: 1px dashed #ccc;
+  border-radius: 8px;
+}
+
+/* Confirmation card styling */
+.confirmation-card {
+  background-color: #ffffff;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  max-width: 550px;
+  margin: 0 auto;
+  border: 1px solid #4CAF50;
+  text-align: center;
+  animation: bounceIn 0.8s ease-in-out;
+}
+
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  70% {
+    transform: scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.confirmation-icon {
+  width: 80px;
+  height: 80px;
+  background-color: #4CAF50;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  font-size: 40px;
+  box-shadow: 0 4px 10px rgba(76, 175, 80, 0.3);
+}
+
+.confirmation-card h2 {
+  color: #4CAF50;
+  font-size: 2em;
+  margin-bottom: 20px;
+}
+
+.confirmation-number {
+  font-size: 1.2em;
+  background-color: #f1f9f1;
+  padding: 10px 15px;
+  border-radius: 8px;
+  display: inline-block;
+  margin-bottom: 25px;
+  color: #2E7D32;
+  font-weight: bold;
+}
+
+.reservation-details {
+  background-color: #f9f9f9;
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 25px;
+  text-align: left;
+}
+
+.reservation-details p {
+  margin: 10px 0;
+  font-size: 1.1em;
+}
+
+.confirmation-message {
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+.confirmation-card .btn-submit {
+  background-color: #4CAF50;
+  width: 100%;
+  padding: 14px;
+  font-size: 1.2em;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.confirmation-card .btn-submit:hover {
+  background-color: #3e8e41;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(76, 175, 80, 0.3);
+}
+
+/* Error message styling */
+.error-message {
+  background-color: #ffebee;
+  color: #c62828;
+  padding: 12px;
+  border-radius: 5px;
+  margin-bottom: 20px;
+  border-left: 4px solid #c62828;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .section-reservation .text-reservation h1 {
+    font-size: 2.5rem;
+  }
+  
+  .section-reservation .text-reservation p {
+    font-size: 1.2rem;
+  }
+  
+  .auth-form {
+    padding: 30px;
+    margin: 0 15px;
+  }
+  
+  .time-buttons {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .section-reservation .text-reservation h1 {
+    font-size: 2rem;
+  }
+  
+  .section-reservation .text-reservation p {
+    font-size: 1rem;
+  }
+  
+  .auth-form {
+    padding: 20px;
+  }
+  
+  .time-btn {
+    min-width: 70px;
+    padding: 10px 15px;
+  }
+}
